@@ -43,6 +43,7 @@ map_registration.py ──► map.yaml ──► bsa_planner.py ──► code.p
 
 | File | Runs | What it does |
 |---|---|---|
+| `extract_corners.py` | Once, offline | Helper for the registration: gets the wall corners used as control points from the simulator's house model and the map. |
 | `map_registration.py` | Once, offline | Finds the transform between odometry (metres) and map pixels and saves it as `map.yaml`. |
 | `map.yaml` | — | Resolution, origin and axis directions, plus the robot and cell sizes. |
 | `bsa_planner.py` | Offline or from `code.py` | Turns the map into a grid, computes the BSA path and converts it to world waypoints. Does not depend on the simulator (Generic algorithm, no ros2/gazebo code). |
@@ -87,7 +88,7 @@ The fit is only as good as its control points, and each point has two halves: th
 |---|---|---|
 | Control points | 10 | 12 |
 | How the pixel is obtained | By eye | Read off the image |
-| RMS error | 17.4 px (0.17 m) | 1.5 px (0.015 m) |
+| RMS error | 17.4 px (0.17 m) | 1.4 px (0.014 m) |
 | Worst point | 30.9 px | 2.2 px |
 | Scale | 102.6 px/m | 100.1 px/m |
 | Resolution | 0.009743 m/px | 0.009991 m/px |
@@ -96,6 +97,17 @@ The fit is only as good as its control points, and each point has two halves: th
 ![Control points](images/p1/registration_points.png)
 
 *Circle: where the control point is on the map. Dot: where the fitted transform puts it. The line between them is the error. Red: guessed robot positions. Green: wall corners.*
+
+### Where the wall corners come from
+
+They were not measured with the robot or the laser. Gazebo builds the house from a 3D mesh file, which is public in the simulator's repository, and the world file places it at (0, 0, 0) without rotation. Its vertices are therefore already in the same coordinates as the robot's odometry. `extract_corners.py` does the rest:
+
+1. **Corners in metres**: the vertices of the mesh, leaving out the floor and dropping the height.
+2. **Corners in pixels**: every 2×2 block of the map with exactly one or three white pixels. That is why the pixel values end in .5: the corner sits on the edge between pixels.
+3. **Rough alignment**: the mesh is cut at the height of the laser to get the wall outline, and that outline is slid over the map (trying scales, origins and axis flips) until it lies closest to the black/white edges. Corners alone are too few for this step: many wrong alignments look just as good.
+4. **Pairing**: each mesh corner is paired with the map corner under it, if there is one within 3 px. 15 pair up, and 12 that are spread over the whole house are kept.
+
+The rough alignment of step 3 is only used to decide which corner goes with which. The transform in `map.yaml` is fitted afterwards, by least squares over the 12 points, like in the first attempt.
 
 ### How the point error becomes a path error
 
@@ -383,5 +395,6 @@ Full video: [youtu.be/5Br2pqBkWkQ](https://youtu.be/5Br2pqBkWkQ)
 - **Spirals that do not close**: BSA follows the outline of the whole house. Planning room by room would give cleaner spirals.
 - **The plan is sensitive to the safety margin**: with 0.03 m instead of 0.02 m the path came out with almost twice as many repeated steps.
 - **About a third of the time goes into turning in place**: rounding the corners would reduce it.
+- **The registration relies on the simulator's house model.** A real robot has no mesh file to read. There the control points would have to be measured, for example by parking the robot, taking a laser scan and fitting it to the walls of the map.
 
 Overall I would say I got a good practice and started familizaring with Unibotics platform ))
