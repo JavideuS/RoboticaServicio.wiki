@@ -1,1 +1,33 @@
-Este es el blog principal de robotica de servicio
+Course wiki for **Service Robotics** (Robótica de Servicio, URJC). Each practice has its own article: what the problem was, how it was solved, what was measured and what did not work.
+
+## Practices
+
+<table>
+<tr>
+<td align="center" width="200"><a href="P1-Localized-Vacuum-Cleaner"><img src="images/covers/p1.png" width="180" alt="P1 · Localized Vacuum Cleaner"></a></td>
+<td align="center" width="200"><img src="images/covers/next.png" width="180" alt="Coming soon"></td>
+</tr>
+<tr>
+<td align="center"><a href="P1-Localized-Vacuum-Cleaner"><b>P1 · Localized Vacuum Cleaner</b></a></td>
+<td align="center">Coming soon</td>
+</tr>
+</table>
+
+| # | Practice | Topics | Status |
+|---|---|---|---|
+| P1 | [Localized Vacuum Cleaner](P1-Localized-Vacuum-Cleaner) | Map registration, coverage planning (BSA), path following | Finished |
+
+## Reference
+
+Articles that are not tied to one practice. They are added when something turns out to be useful in more than one place.
+
+*None yet.*
+
+## About this wiki
+
+- **One article per practice**, named `P<number>-<Title>`. Start from the [[Practice template|Practice-Template]].
+- **Every article opens with a summary box** (exercise, topics, code, status) and a table of contents.
+- **Numbers are measured**, and the article says how. Things that were tried and did not work stay in.
+- **Images** go in `images/p<number>/`. Covers for this page go in `images/covers/`.
+
+To add a practice, see [Adding a practice](Practice-Template#adding-a-practice).
