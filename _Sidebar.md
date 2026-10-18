@@ -3,6 +3,7 @@
 **Practices**
 
 - [[P1 · Localized Vacuum Cleaner|P1-Localized-Vacuum-Cleaner]]
+- [[P2 · Rescue People|P2-Rescue-People]]
 
 **Reference**
 
