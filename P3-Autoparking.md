@@ -431,7 +431,7 @@ In every forced run the goal was in the intended space (within 0.15 m of its mid
 
 *The dashed box past the real car is the virtual one.*
 
-Full video: *to be added*
+Full video: [youtu.be/wbugVrRyzY0](https://youtu.be/wbugVrRyzY0)
 
 ## 14. Limitations and future work
 
