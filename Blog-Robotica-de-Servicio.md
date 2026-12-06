@@ -8,6 +8,7 @@ Course wiki for **Service Robotics** (Robótica de Servicio, URJC). Each practic
 <td align="center" width="200"><a href="P2-Rescue-People"><img src="images/covers/p2.png" width="180" alt="P2 · Rescue People"></a></td>
 <td align="center" width="200"><a href="P3-Autoparking"><img src="images/covers/p3.png" width="180" alt="P3 · Autoparking"></a></td>
 <td align="center" width="200"><a href="P4-Amazon-Warehouse"><img src="images/covers/p4.png" width="180" alt="P4 · Amazon Warehouse"></a></td>
+<td align="center" width="200"><a href="P5-Monte-Carlo-Localization"><img src="images/covers/p5.png" width="180" alt="P5 · Monte Carlo Localization"></a></td>
 <td align="center" width="200"><img src="images/covers/next.png" width="180" alt="Coming soon"></td>
 </tr>
 <tr>
@@ -15,6 +16,7 @@ Course wiki for **Service Robotics** (Robótica de Servicio, URJC). Each practic
 <td align="center"><a href="P2-Rescue-People"><b>P2 · Rescue People</b></a></td>
 <td align="center"><a href="P3-Autoparking"><b>P3 · Autoparking</b></a></td>
 <td align="center"><a href="P4-Amazon-Warehouse"><b>P4 · Amazon Warehouse</b></a></td>
+<td align="center"><a href="P5-Monte-Carlo-Localization"><b>P5 · Monte Carlo Localization</b></a></td>
 <td align="center">Coming soon</td>
 </tr>
 </table>
@@ -25,6 +27,7 @@ Course wiki for **Service Robotics** (Robótica de Servicio, URJC). Each practic
 | P2 | [Rescue People](P2-Rescue-People) | GPS/UTM, coverage search, rotated Haar detection, battery | Finished |
 | P3 | [Autoparking](P3-Autoparking) | Ackermann kinematics, lidar, rectangle fitting, Hybrid A* / Reeds-Shepp | Finished |
 | P4 | [Amazon Warehouse](P4-Amazon-Warehouse) | OMPL, inflated obstacles, footprint checking, SE2 / Reeds-Shepp, narrow passages | Draft |
+| P5 | [Monte Carlo Localization](P5-Monte-Carlo-Localization) | Particle filter, AMCL, likelihood field, KLD sampling, kidnapped robot | Finished |
 
 ## Reference
 
