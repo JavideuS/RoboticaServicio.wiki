@@ -7,6 +7,7 @@
 - [[P3 · Autoparking|P3-Autoparking]]
 - [[P4 · Amazon Warehouse|P4-Amazon-Warehouse]]
 - [[P5 · Monte Carlo Localization|P5-Monte-Carlo-Localization]]
+- [[P6 · End to End Visual Control|P6-End-to-End-Visual-Control]]
 
 **Reference**
 
